@@ -85,7 +85,7 @@ Mac с Apple M1: стандартный C++ можно писать и запу�
 
 - На macOS: VS Code и расширение C/C++ (Microsoft), Xcode Command Line Tools (`xcode-select --install`, если отсутствуют).
 - Для запуска и отладки WinAPI: виртуальная машина [VMware Fusion](https://knowledge.broadcom.com/external/article/368667/download-and-license-information-for-vmw.html) (бесплатный гипервизор; совместимость версии с установленной macOS проверить), либо Parallels Desktop. Гостевая ОС — [Windows 11 ARM64](https://www.microsoft.com/software-download/windows11arm64), для неё нужна действительная лицензия.
-- На macOS для кросс-компиляции Windows x64: `brew install mingw-w64`. Компилятор `/opt/homebrew/bin/x86_64-w64-mingw32-g++`. На Mac пользователя 02.12.2026 подтверждены GCC 16.2.0, успешная сборка теста `MessageBoxW` и формат `PE32+ ... x86-64, for MS Windows`. Запуск в Windows ещё не проверен.
+- На macOS для кросс-компиляции Windows x64: `brew install mingw-w64`. Компилятор `/opt/homebrew/bin/x86_64-w64-mingw32-g++`. На Mac пользователя 02.12.2026 подтверждены GCC 16.2.0, успешная сборка теста `MessageBoxW` и формат `PE32+ ... x86-64, for MS Windows`. Запуск теста в Windows 11 ARM64 (VMware Fusion) подтверждён 02.12.2026: отображается окно `WinAPI works!`.
 - В Windows при необходимости: [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/) с компонентом «Разработка классических приложений на C++», MSVC и Windows SDK. ARM64-версия Visual Studio поддерживает разработку C++: [документация Microsoft](https://learn.microsoft.com/en-us/visualstudio/install/visual-studio-on-arm-devices). Для защиты на обычном x64 ПК собирать и проверять x64-версию.
 - [GitHub Student Developer Pack](https://education.github.com/pack): GitHub Pro, Copilot Student, студенческие инструменты JetBrains и квота Codespaces. Copilot применять для объяснений и проверки, а не для замены самостоятельного решения. Codespaces работает в Linux и не заменяет интерактивную Windows-среду.
 - [GitHub Actions](https://docs.github.com/en/actions/reference/runners/github-hosted-runners): после появления исходников можно настроить сборку x64 на windows-latest. Стандартные раннеры бесплатны для публичных репозиториев; для приватных действуют квоты и условия тарифа. Успешная сборка не заменяет ручную проверку графического интерфейса.
@@ -101,6 +101,18 @@ Mac с Apple M1: стандартный C++ можно писать и запу�
 5. Перенести `test.exe` в Windows 11 ARM64 и проверить запуск. Windows ARM поддерживает эмуляцию x64; проверка на реальной машине для защиты остаётся необходимой. Если программа потребует дополнительные DLL, настроить поставку зависимостей или статическую линковку.
 
 Visual Studio Community сейчас не требуется. Основная IDE — VS Code. Сборка пока рассчитана на один файл `main.cpp`; при переходе к нескольким исходникам обновим задачи. Исполняемые файлы и промежуточные артефакты исключены через `.gitignore`.
+
+### Сборка в VS Code на домашнем Windows x64
+
+На домашнем ПК 02.12.2026 подтверждены GCC 16.2.0, GDB 18.1, Git 2.52.0 и VS Code 1.148.0. MSYS2 UCRT64 уже установлен, пути: `C:/msys64/ucrt64/bin/g++.exe` и `C:/msys64/ucrt64/bin/gdb.exe`. Повторная установка не требуется.
+
+1. Клонировать репозиторий в пользовательскую папку и открыть его в VS Code.
+2. Проверить наличие расширения C/C++ (Microsoft). Выбрать конфигурацию IntelliSense `Win32` (это стандартное имя конфигурации Windows, целевая архитектура x64).
+3. Нажать Ctrl+Shift+B. Общая задача Build Windows x64 автоматически выбирает нативный GCC из MSYS2 на Windows и прежний кросс-компилятор на macOS.
+4. Запустить `.\test.exe` в PowerShell из корня проекта либо открыть test.exe в проводнике. На Mac для запуска по-прежнему требуется Windows.
+5. Для отладки при необходимости настроить GDB отдельно. На этом этапе настроена сборка, а не запуск отладчика через F5.
+
+Исходник main.cpp должен существовать локально либо быть получен из GitHub после коммита с другого компьютера. EXE не коммитить. Перед работой на втором компьютере сохранять и коммитить изменения исходников, выполнять push; на втором компьютере выполнять pull. Сборка и запуск на домашнем Windows пока не проверены.
 
 ## 5. Предлагаемая структура репозитория
 

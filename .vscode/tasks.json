@@ -24,6 +24,9 @@
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
+            },
+            "windows": {
+                "command": "C:/msys64/ucrt64/bin/g++.exe"
             }
         },
         {
