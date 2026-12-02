@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <stdexcept>
+#include <fstream>
 
 using namespace std;
 
@@ -47,8 +48,37 @@ int main()
 
     string textAnswer;
     int personalAnswer = 0;
+
     // Система прогресса
     int score = 50;
+
+    // Открываю файл для чтения сохранённых баллов
+    ifstream inputFile("progress.txt");
+
+    if (inputFile.is_open())
+    {
+        int savedScore = 0;
+        char extra;
+
+        // Проверяю число, его диапазон и отсутствие лишних символов
+        if ((inputFile >> savedScore) &&
+            savedScore >= 0 &&
+            savedScore <= 100 &&
+            !(inputFile >> extra) &&
+            inputFile.eof() &&
+            !inputFile.bad())
+        {
+            score = savedScore;
+        }
+        else
+        {
+            cout << "Ошибка чтения прогресса. Начальное значение: 50" << endl;
+        }
+
+        inputFile.close();
+    }
+
+    cout << "Начальный прогресс: " << score << "/100" << endl;
 
     // Перебираю все вопросы
     for (int i = 0; i < 10; i++)
@@ -136,6 +166,28 @@ int main()
 
         // Вывожу текущий прогресс
         cout << "Текущий прогресс: " << score << "/100" << endl;
+
+        // Открываю файл для записи и заменяю старое значение новым
+        ofstream outputFile("progress.txt");
+
+        if (outputFile.is_open())
+        {
+            // Записываю текущее количество баллов
+            outputFile << score << endl;
+
+            // Закрываю файл
+            outputFile.close();
+
+            // Проверяю, успешно ли выполнена запись
+            if (!outputFile)
+            {
+                cout << "Ошибка сохранения прогресса" << endl;
+            }
+        }
+        else
+        {
+            cout << "Не удалось открыть файл для записи" << endl;
+        }
     }
 
     cout << endl;

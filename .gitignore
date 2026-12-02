@@ -8,3 +8,6 @@
 # macOS
 .DS_Store
 /.build/
+
+# Local quiz progress
+/progress.txt
