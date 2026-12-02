@@ -1,0 +1,9 @@
+# Build artifacts
+*.exe
+*.o
+*.obj
+*.dSYM/
+/build/
+/main
+# macOS
+.DS_Store

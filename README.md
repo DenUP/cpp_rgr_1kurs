@@ -85,9 +85,22 @@ Mac с Apple M1: стандартный C++ можно писать и запу�
 
 - На macOS: VS Code и расширение C/C++ (Microsoft), Xcode Command Line Tools (`xcode-select --install`, если отсутствуют).
 - Для запуска и отладки WinAPI: виртуальная машина [VMware Fusion](https://knowledge.broadcom.com/external/article/368667/download-and-license-information-for-vmw.html) (бесплатный гипервизор; совместимость версии с установленной macOS проверить), либо Parallels Desktop. Гостевая ОС — [Windows 11 ARM64](https://www.microsoft.com/software-download/windows11arm64), для неё нужна действительная лицензия.
-- В Windows: [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/) с компонентом «Разработка классических приложений на C++», MSVC и Windows SDK. ARM64-версия Visual Studio поддерживает разработку C++: [документация Microsoft](https://learn.microsoft.com/en-us/visualstudio/install/visual-studio-on-arm-devices). Для защиты на обычном x64 ПК собирать и проверять x64-версию.
+- На macOS для кросс-компиляции Windows x64: `brew install mingw-w64`. Компилятор `/opt/homebrew/bin/x86_64-w64-mingw32-g++`. На Mac пользователя 02.12.2026 подтверждены GCC 16.2.0, успешная сборка теста `MessageBoxW` и формат `PE32+ ... x86-64, for MS Windows`. Запуск в Windows ещё не проверен.
+- В Windows при необходимости: [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/) с компонентом «Разработка классических приложений на C++», MSVC и Windows SDK. ARM64-версия Visual Studio поддерживает разработку C++: [документация Microsoft](https://learn.microsoft.com/en-us/visualstudio/install/visual-studio-on-arm-devices). Для защиты на обычном x64 ПК собирать и проверять x64-версию.
 - [GitHub Student Developer Pack](https://education.github.com/pack): GitHub Pro, Copilot Student, студенческие инструменты JetBrains и квота Codespaces. Copilot применять для объяснений и проверки, а не для замены самостоятельного решения. Codespaces работает в Linux и не заменяет интерактивную Windows-среду.
 - [GitHub Actions](https://docs.github.com/en/actions/reference/runners/github-hosted-runners): после появления исходников можно настроить сборку x64 на windows-latest. Стандартные раннеры бесплатны для публичных репозиториев; для приватных действуют квоты и условия тарифа. Успешная сборка не заменяет ручную проверку графического интерфейса.
+
+### Сборка в VS Code на Mac M1
+
+Открыть корень репозитория. Настройки находятся в `.vscode/` и действуют только для этого проекта.
+
+1. В расширении C/C++ выбрать конфигурацию IntelliSense `Windows x64` для WinAPI или `macOS M1` для обычного C++.
+2. Создать локальный `main.cpp` в корне (для текущего этапа).
+3. Нажать Cmd+Shift+B: задача Build Windows x64 создаёт `test.exe`. Проверка формата: `file test.exe`.
+4. Для обычного C++ выбрать Tasks: Run Build Task / Tasks: Run Task → Build macOS M1. Эта задача создаёт `main`; код с `windows.h` через Clang на macOS не собирается.
+5. Перенести `test.exe` в Windows 11 ARM64 и проверить запуск. Windows ARM поддерживает эмуляцию x64; проверка на реальной машине для защиты остаётся необходимой. Если программа потребует дополнительные DLL, настроить поставку зависимостей или статическую линковку.
+
+Visual Studio Community сейчас не требуется. Основная IDE — VS Code. Сборка пока рассчитана на один файл `main.cpp`; при переходе к нескольким исходникам обновим задачи. Исполняемые файлы и промежуточные артефакты исключены через `.gitignore`.
 
 ## 5. Предлагаемая структура репозитория
 
