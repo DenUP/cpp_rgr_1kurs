@@ -64,6 +64,40 @@ void saveProgress(int score)
     }
 }
 
+int loadProgress()
+{
+    // Система прогресса
+    int score = 50;
+
+    // Открываю файл для чтения сохранённых баллов
+    ifstream inputFile("progress.txt");
+
+    if (inputFile.is_open())
+    {
+        int savedScore = 0;
+        char extra;
+
+        // Проверяю число, его диапазон и отсутствие лишних символов
+        if ((inputFile >> savedScore) &&
+            savedScore >= 0 &&
+            savedScore <= 100 &&
+            !(inputFile >> extra) &&
+            inputFile.eof() &&
+            !inputFile.bad())
+        {
+            score = savedScore;
+        }
+        else
+        {
+            cout << "Ошибка чтения прогресса. Начальное значение: 50" << endl;
+        }
+
+        inputFile.close();
+    }
+
+    return score;
+}
+
 int main()
 {
     Question questions[10] = {
@@ -101,34 +135,8 @@ int main()
     string textAnswer;
     int personalAnswer = 0;
 
-    // Система прогресса
-    int score = 50;
-
-    // Открываю файл для чтения сохранённых баллов
-    ifstream inputFile("progress.txt");
-
-    if (inputFile.is_open())
-    {
-        int savedScore = 0;
-        char extra;
-
-        // Проверяю число, его диапазон и отсутствие лишних символов
-        if ((inputFile >> savedScore) &&
-            savedScore >= 0 &&
-            savedScore <= 100 &&
-            !(inputFile >> extra) &&
-            inputFile.eof() &&
-            !inputFile.bad())
-        {
-            score = savedScore;
-        }
-        else
-        {
-            cout << "Ошибка чтения прогресса. Начальное значение: 50" << endl;
-        }
-
-        inputFile.close();
-    }
+    // Загружаю сохранённый прогресс
+    int score = loadProgress();
 
     cout << "Начальный прогресс: " << score << "/100" << endl;
 
