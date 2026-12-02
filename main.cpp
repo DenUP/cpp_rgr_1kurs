@@ -12,6 +12,33 @@ struct Question
     int correctAnswer;
 };
 
+// isCorrect - правильный или неправильный ответ (true - правильный, false - неправильный)
+int updateScore(int score, bool isCorrect)
+{
+    if (isCorrect)
+    {
+        score += 5;
+    }
+    else
+    {
+        score -= 5;
+    }
+
+    // Ограничиваю максимальное количество баллов
+    if (score > 100)
+    {
+        score = 100;
+    }
+
+    // Ограничиваю минимальное количество баллов
+    if (score < 0)
+    {
+        score = 0;
+    }
+
+    return score;
+}
+
 int main()
 {
     Question questions[10] = {
@@ -141,28 +168,20 @@ int main()
         }
 
         // Проверяю ответ на текущий вопрос
-        if (personalAnswer == questions[i].correctAnswer)
+        // isCorrect - true, если ответ правильный, и false, если неправильный
+        bool isCorrect = (personalAnswer == questions[i].correctAnswer);
+
+        if (isCorrect)
         {
             cout << "Правильно" << endl;
-            score += 5;
         }
         else
         {
             cout << "Неправильно" << endl;
-            score -= 5;
         }
 
-        // Ограничиваю максимальное количество баллов
-        if (score > 100)
-        {
-            score = 100;
-        }
-
-        // Ограничиваю минимальное количество баллов
-        if (score < 0)
-        {
-            score = 0;
-        }
+        // Сохраняю новое количество баллов, возвращённое функцией
+        score = updateScore(score, isCorrect);
 
         // Вывожу текущий прогресс
         cout << "Текущий прогресс: " << score << "/100" << endl;
