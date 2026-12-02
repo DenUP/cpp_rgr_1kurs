@@ -47,6 +47,8 @@ int main()
 
     string textAnswer;
     int personalAnswer = 0;
+    // Система прогресса
+    int score = 50;
 
     // Перебираю все вопросы
     for (int i = 0; i < 10; i++)
@@ -112,11 +114,28 @@ int main()
         if (personalAnswer == questions[i].correctAnswer)
         {
             cout << "Правильно" << endl;
+            score += 5;
         }
         else
         {
             cout << "Неправильно" << endl;
+            score -= 5;
         }
+
+        // Ограничиваю максимальное количество баллов
+        if (score > 100)
+        {
+            score = 100;
+        }
+
+        // Ограничиваю минимальное количество баллов
+        if (score < 0)
+        {
+            score = 0;
+        }
+
+        // Вывожу текущий прогресс
+        cout << "Текущий прогресс: " << score << "/100" << endl;
     }
 
     cout << endl;
