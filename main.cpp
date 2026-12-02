@@ -39,6 +39,31 @@ int updateScore(int score, bool isCorrect)
     return score;
 }
 
+void saveProgress(int score)
+{
+    // Открываю файл для записи и заменяю старое значение новым
+    ofstream outputFile("progress.txt");
+
+    if (outputFile.is_open())
+    {
+        // Записываю текущее количество баллов
+        outputFile << score << endl;
+
+        // Закрываю файл
+        outputFile.close();
+
+        // Проверяю, успешно ли выполнена запись
+        if (!outputFile)
+        {
+            cout << "Ошибка сохранения прогресса" << endl;
+        }
+    }
+    else
+    {
+        cout << "Не удалось открыть файл для записи" << endl;
+    }
+}
+
 int main()
 {
     Question questions[10] = {
@@ -186,27 +211,8 @@ int main()
         // Вывожу текущий прогресс
         cout << "Текущий прогресс: " << score << "/100" << endl;
 
-        // Открываю файл для записи и заменяю старое значение новым
-        ofstream outputFile("progress.txt");
-
-        if (outputFile.is_open())
-        {
-            // Записываю текущее количество баллов
-            outputFile << score << endl;
-
-            // Закрываю файл
-            outputFile.close();
-
-            // Проверяю, успешно ли выполнена запись
-            if (!outputFile)
-            {
-                cout << "Ошибка сохранения прогресса" << endl;
-            }
-        }
-        else
-        {
-            cout << "Не удалось открыть файл для записи" << endl;
-        }
+        // Сохраняю текущий прогресс в файл
+        saveProgress(score);
     }
 
     cout << endl;
