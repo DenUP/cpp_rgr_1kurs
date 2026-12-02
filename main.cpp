@@ -13,74 +13,114 @@ struct Question
 
 int main()
 {
-    Question quest = {
-        "Какой тип данных хранит целые числа?",
-        {"double", "int", "string", "bool"},
-        2};
+    Question questions[10] = {
+        {"Какой тип данных хранит целые числа?",
+         {"double", "int", "string", "bool"}, 2},
+
+        {"С какого индекса начинается массив в C++?",
+         {"1", "0", "-1", "2"}, 2},
+
+        {"Какой оператор используется для сравнения на равенство?",
+         {"=", "!=", "==", "+="}, 3},
+
+        {"Какой оператор используется для получения адреса переменной?",
+         {"&", "*", "%", "#"}, 1},
+
+        {"Какой цикл выполняется хотя бы один раз?",
+         {"for", "while", "Все циклы", "do while"}, 4},
+
+        {"Какое ключевое слово используется для создания структуры?",
+         {"class", "struct", "void", "namespace"}, 2},
+
+        {"Какой оператор выделяет динамическую память?",
+         {"delete", "return", "new", "sizeof"}, 3},
+
+        {"Какой оператор освобождает память одного объекта, созданного через new?",
+         {"delete", "clear", "remove", "return"}, 1},
+
+        {"Какое ключевое слово завершает выполнение цикла?",
+         {"continue", "switch", "case", "break"}, 4},
+
+        {"Какая функция преобразует string в int?",
+         {"getline", "stoi", "length", "to_string"}, 2}
+    };
 
     string textAnswer;
     int personalAnswer = 0;
 
-    cout << quest.text << endl;
-
-    for (int i = 0; i < 4; i++)
+    // Перебираю все вопросы
+    for (int i = 0; i < 10; i++)
     {
-        cout << i + 1 << ". " << quest.answer[i] << endl;
-    }
+        cout << endl;
+        cout << "Вопрос " << i + 1 << " из 10" << endl;
+        cout << questions[i].text << endl;
 
-    while (true)
-    {
-        cout << "Введите номер ответа: ";
-        // Получаю полную строку (а не одно слово)
-        if (!getline(cin, textAnswer))
+        // Перебираю варианты ответа текущего вопроса
+        for (int j = 0; j < 4; j++)
         {
-            return 0;
+            cout << j + 1 << ". "
+                 << questions[i].answer[j] << endl;
         }
 
-        try
+        while (true)
         {
-            // Позиция первого необработанного символа
-            size_t pos = 0;
+            cout << "Введите номер ответа: ";
 
-            // Преобразую string в int
-            // Передаю адрес pos, чтобы stoi записала в него
-            // количество обработанных символов
-            personalAnswer = stoi(textAnswer, &pos);
-
-            // Если обработана не вся строка,
-            // значит в ней остались лишние символы
-            if (pos != textAnswer.length())
+            // Получаю полную строку (а не одно слово)
+            if (!getline(cin, textAnswer))
             {
-                cout << "Ошибка: введены лишние символы" << endl;
-                continue;
+                return 0;
             }
 
-            if (personalAnswer < 1 || personalAnswer > 4)
+            try
             {
-                cout << "Ошибка: введите число от 1 до 4" << endl;
-                continue;
+                // Позиция первого необработанного символа
+                size_t pos = 0;
+
+                // Преобразую string в int
+                // Передаю адрес pos, чтобы stoi записала в него
+                // количество обработанных символов
+                personalAnswer = stoi(textAnswer, &pos);
+
+                // Если обработана не вся строка,
+                // значит в ней остались лишние символы
+                if (pos != textAnswer.length())
+                {
+                    cout << "Ошибка: введены лишние символы" << endl;
+                    continue;
+                }
+
+                if (personalAnswer < 1 || personalAnswer > 4)
+                {
+                    cout << "Ошибка: введите число от 1 до 4" << endl;
+                    continue;
+                }
+
+                break;
             }
+            catch (const invalid_argument &e)
+            {
+                cout << "Ошибка: введено не число" << endl;
+            }
+            catch (const out_of_range &e)
+            {
+                cout << "Ошибка: число слишком большое" << endl;
+            }
+        }
 
-            break;
-        }
-        catch (const invalid_argument &e)
+        // Проверяю ответ на текущий вопрос
+        if (personalAnswer == questions[i].correctAnswer)
         {
-            cout << "Ошибка: введено не число" << endl;
+            cout << "Правильно" << endl;
         }
-        catch (const out_of_range &e)
+        else
         {
-            cout << "Ошибка: число слишком большое" << endl;
+            cout << "Неправильно" << endl;
         }
     }
 
-    if (personalAnswer == quest.correctAnswer)
-    {
-        cout << "Правильно" << endl;
-    }
-    else
-    {
-        cout << "Неправильно" << endl;
-    }
+    cout << endl;
+    cout << "Тест завершён!" << endl;
 
     return 0;
 }
