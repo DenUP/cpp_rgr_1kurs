@@ -39,8 +39,21 @@ int main()
 
         try
         {
+            // Позиция первого необработанного символа
+            size_t pos = 0;
+
             // Преобразую string в int
-            personalAnswer = stoi(textAnswer);
+            // Передаю адрес pos, чтобы stoi записала в него
+            // количество обработанных символов
+            personalAnswer = stoi(textAnswer, &pos);
+
+            // Если обработана не вся строка,
+            // значит в ней остались лишние символы
+            if (pos != textAnswer.length())
+            {
+                cout << "Ошибка: введены лишние символы" << endl;
+                continue;
+            }
 
             if (personalAnswer < 1 || personalAnswer > 4)
             {
