@@ -2,35 +2,62 @@
     "version": "2.0.0",
     "tasks": [
         {
+            "label": "Prepare .build",
+            "type": "process",
+            "command": "/bin/mkdir",
+            "args": [
+                "-p",
+                "${workspaceFolder}/.build"
+            ],
+            "windows": {
+                "command": "powershell.exe",
+                "args": [
+                    "-NoProfile",
+                    "-Command",
+                    "New-Item -ItemType Directory -Force -Path '.build' | Out-Null"
+                ]
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "hide": true
+        },
+        {
             "label": "Build Windows x64",
             "type": "process",
             "command": "/opt/homebrew/bin/x86_64-w64-mingw32-g++",
+            "windows": {
+                "command": "C:/msys64/ucrt64/bin/g++.exe"
+            },
             "args": [
                 "-std=c++17",
                 "-Wall",
                 "-Wextra",
                 "-g",
+                "-finput-charset=UTF-8",
+                "-fexec-charset=UTF-8",
                 "${workspaceFolder}/main.cpp",
                 "-o",
-                "${workspaceFolder}/test.exe",
+                "${workspaceFolder}/.build/main.exe",
                 "-luser32"
             ],
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            },
-            "problemMatcher": [
-                "$gcc"
+            "dependsOn": [
+                "Prepare .build"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
-            "windows": {
-                "command": "C:/msys64/ucrt64/bin/g++.exe"
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
             }
         },
         {
-            "label": "Build macOS M1",
+            "label": "Build native C++",
             "type": "process",
             "command": "/usr/bin/clang++",
             "args": [
@@ -40,14 +67,63 @@
                 "-g",
                 "${workspaceFolder}/main.cpp",
                 "-o",
-                "${workspaceFolder}/main"
+                "${workspaceFolder}/.build/main"
             ],
-            "group": "build",
-            "problemMatcher": [
-                "$gcc"
+            "windows": {
+                "command": "C:/msys64/ucrt64/bin/g++.exe",
+                "args": [
+                    "-std=c++17",
+                    "-Wall",
+                    "-Wextra",
+                    "-g",
+                    "-finput-charset=UTF-8",
+                    "-fexec-charset=UTF-8",
+                    "${workspaceFolder}/main.cpp",
+                    "-o",
+                    "${workspaceFolder}/.build/main.exe",
+                    "-luser32"
+                ]
+            },
+            "dependsOn": [
+                "Prepare .build"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": "build"
+        },
+        {
+            "label": "C++: Build and run (native terminal)",
+            "type": "shell",
+            "command": "./.build/main",
+            "windows": {
+                "command": "chcp.com 65001 | Out-Null; & './.build/main.exe'; exit $LASTEXITCODE",
+                "options": {
+                    "cwd": "${workspaceFolder}",
+                    "shell": {
+                        "executable": "powershell.exe",
+                        "args": [
+                            "-NoProfile",
+                            "-Command"
+                        ]
+                    }
+                }
+            },
+            "dependsOn": [
+                "Build native C++"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true,
+                "clear": true
             }
         }
     ]
